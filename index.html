@@ -8,7 +8,8 @@
     <style>
         :root {
             --phone-case: #050505;
-            --phone-border: #333333;
+            --phone-frame: #18181b; /* Rangi ya kingo za simu */
+            --phone-border: #27272a;
             --screen-bg: #ffffff;
             --android-nav: #000000;
             --status-bar-bg: #f8fafc;
@@ -26,34 +27,13 @@
             background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             overflow: hidden;
-            perspective: 2000px; /* Muhimu kwa ajili ya 3D effect */
+            perspective: 2500px; /* Imeongezwa ili kuleta kina kizuri cha 3D */
         }
 
-        /* Kichwa cha Habari */
-        .header-title {
-            color: white;
-            font-size: 4rem;
-            font-weight: 900;
-            margin-bottom: 20px;
-            text-shadow: 0 10px 30px rgba(0,0,0,0.6);
-            background: linear-gradient(to right, #60a5fa, #34d399);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            opacity: 0;
-            transform: translateY(-50px);
-            animation: titleDrop 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-            animation-delay: 3.5s;
-            z-index: 100;
-        }
-
-        @keyframes titleDrop {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Container kuu ya 3D */
+        /* Container kuu ya 3D - Imepewa vipimo vipya (Simu fupi na pana) */
         .scene {
-            width: 360px;
-            height: 780px;
+            width: 340px; /* Upana umeongezwa */
+            height: 680px; /* Urefu umepunguzwa */
             position: relative;
             transform-style: preserve-3d;
         }
@@ -64,34 +44,118 @@
             height: 100%;
             position: relative;
             transform-style: preserve-3d;
-            /* Mzunguko unaoanza kuonyesha nyuma kisha kugeuka mbele */
-            animation: cinematicSpin 4.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            /* Mzunguko unaoonyesha unene wa simu na vitufe */
+            animation: cinematicSpin 5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         @keyframes cinematicSpin {
             0% {
                 opacity: 0;
-                transform: scale(0.2) translateZ(-1000px) rotateY(-540deg) rotateX(30deg) rotateZ(-10deg);
+                transform: scale(0.2) translateZ(-1000px) rotateY(-540deg) rotateX(20deg) rotateZ(-15deg);
             }
-            30% {
+            35% {
                 opacity: 1;
-                /* Hapa inasimama kidogo kuonyesha upande wa nyuma (Cover & Camera) */
-                transform: scale(0.7) translateZ(0) rotateY(-180deg) rotateX(10deg) rotateZ(0deg);
+                /* Inasimama kuonyesha nyuma na upande wa kushoto (Vitufe) */
+                transform: scale(0.75) translateZ(0) rotateY(-145deg) rotateX(15deg) rotateZ(0deg);
             }
             100% {
                 opacity: 1;
-                /* Inatua upande wa mbele (Screen) */
+                /* Inatua upande wa mbele */
                 transform: scale(1) translateZ(0) rotateY(0deg) rotateX(0deg) rotateZ(0deg);
             }
         }
 
-        /* Muundo wa Pande za Simu */
+        /* =========================================
+           MBINU MPYA YA 3D: Tabaka za Kingo (Thickness) 
+           ========================================= */
+        .phone-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 36px;
+            background: var(--phone-frame);
+            border: 1px solid #222;
+        }
+
+        /* Hizi layer zinatengeneza unene (solid block) wa simu */
+        .layer-1 { transform: translateZ(-10px); }
+        .layer-2 { transform: translateZ(-6px); }
+        .layer-3 { transform: translateZ(-2px); }
+        .layer-4 { transform: translateZ(2px); }
+        .layer-5 { transform: translateZ(6px); }
+        .layer-6 { transform: translateZ(10px); }
+
+        /* Vitufe vya Pembeni (Side Navigation) */
+        .side-btn {
+            position: absolute;
+            background: #2a2a2a;
+            border: 1px solid #111;
+            box-shadow: inset 0 0 2px rgba(255,255,255,0.2), 2px 2px 5px rgba(0,0,0,0.8);
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .side-btn:active {
+            background: #111;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.8);
+        }
+
+        /* Kitufe cha Kupandisha (Volume Up) */
+        .vol-up {
+            left: -5px;
+            top: 110px;
+            width: 5px;
+            height: 45px;
+            border-radius: 4px 0 0 4px;
+            transform-origin: right;
+        }
+        .vol-up:active { transform: translateX(2px); }
+
+        /* Kitufe cha Kushusha (Volume Down) */
+        .vol-down {
+            left: -5px;
+            top: 165px;
+            width: 5px;
+            height: 45px;
+            border-radius: 4px 0 0 4px;
+            transform-origin: right;
+        }
+        .vol-down:active { transform: translateX(2px); }
+
+        /* Kitufe cha Power */
+        .power-btn {
+            right: -5px;
+            top: 130px;
+            width: 5px;
+            height: 40px;
+            border-radius: 0 4px 4px 0;
+            transform-origin: left;
+        }
+
+        /* Maelekezo ya Vitufe (Tooltips) */
+        .btn-label {
+            position: absolute;
+            left: -80px;
+            color: #34d399;
+            font-size: 0.7rem;
+            background: rgba(0,0,0,0.8);
+            padding: 4px 8px;
+            border-radius: 4px;
+            opacity: 0;
+            transition: 0.3s;
+            pointer-events: none;
+            transform: translateZ(20px) rotateY(-20deg);
+        }
+        .vol-up:hover .btn-label, .vol-down:hover .btn-label { opacity: 1; }
+
+        /* ========================================= */
+
+        /* Pande Kuu za Simu */
         .phone-face {
             position: absolute;
             width: 100%;
             height: 100%;
-            border-radius: 50px;
-            /* Code muhimu kuzuia pande kuingiliana */
+            border-radius: 36px;
             -webkit-backface-visibility: hidden; 
             backface-visibility: hidden;
             box-shadow: 0 30px 60px rgba(0,0,0,0.8);
@@ -99,137 +163,117 @@
 
         /* UPANDE WA NYUMA (COVER JEUSI & CAMERA) */
         .phone-back {
-            background: #0f0f0f; /* Rangi nyeusi ya cover */
+            background: #0f0f0f;
             background-image: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #050505 100%);
-            border: 3px solid #1f1f1f;
-            /* Inatazama nyuma kabisa na kusogezwa nyuma kidogo (Z-axis) */
-            transform: rotateY(180deg) translateZ(3px);
+            border: 2px solid var(--phone-border);
+            /* Z-axis inawekwa nje zaidi ili kufunika layer za ndani */
+            transform: rotateY(180deg) translateZ(12px);
             z-index: 1;
             display: flex;
             flex-direction: column;
             align-items: center;
-            overflow: hidden;
         }
 
-        /* Camera Island (Kama iPhone Pro) */
         .camera-island {
             position: absolute;
-            top: 35px;
-            left: 30px;
-            width: 110px;
-            height: 130px;
+            top: 30px;
+            left: 25px;
+            width: 105px;
+            height: 125px;
             background: #000;
-            border-radius: 30px;
-            box-shadow: 
-                5px 10px 20px rgba(0,0,0,0.9), 
-                -1px -1px 3px rgba(255,255,255,0.1),
-                inset 0 0 0 2px #222;
-            padding: 12px;
+            border-radius: 28px;
+            box-shadow: 3px 5px 15px rgba(0,0,0,0.9), inset 0 0 0 1px #222;
+            padding: 10px;
             display: grid;
             grid-template-columns: 1fr 1fr;
             grid-template-rows: 1fr 1fr;
-            gap: 10px;
+            gap: 8px;
             align-items: center;
             justify-items: center;
         }
 
         .lens {
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             background: radial-gradient(circle at 40% 40%, #2a2a2a 0%, #000000 70%);
             border-radius: 50%;
             border: 2px solid #111;
             position: relative;
-            box-shadow: 0 0 10px rgba(0,0,0,1), inset 0 0 5px rgba(255,255,255,0.2);
+            box-shadow: 0 0 8px rgba(0,0,0,1);
         }
 
         .lens::after {
             content: '';
             position: absolute;
-            top: 6px;
-            left: 8px;
+            top: 5px;
+            left: 6px;
             width: 8px;
             height: 8px;
-            background: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.3);
             border-radius: 50%;
             filter: blur(1px);
         }
 
-        .lens:nth-child(3) {
-            grid-column: span 2;
-            justify-self: center;
-        }
+        .lens:nth-child(3) { grid-column: span 2; justify-self: center; }
 
         .flash-led {
             position: absolute;
-            right: 15px;
-            top: 55px;
-            width: 14px;
-            height: 14px;
+            right: 12px;
+            top: 50px;
+            width: 12px;
+            height: 12px;
             background: #fffbe6;
             border-radius: 50%;
-            box-shadow: 0 0 15px #fde68a;
+            box-shadow: 0 0 12px #fde68a;
         }
 
-        .brand-logo {
-            margin-top: auto;
-            margin-bottom: 60px;
-            color: #444;
-            font-size: 1.2rem;
-            font-weight: 900;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            text-shadow: 1px 1px 2px rgba(0,0,0,1);
-        }
-
-        /* UPANDE WA MBELE (SCREEN) */
+        /* UPANDE WA MBELE (SCREEN & IFRAME) */
         .phone-front {
             background: var(--phone-case);
-            padding: 14px;
-            border: 3px solid var(--phone-border);
-            /* Inatazama mbele na kusogezwa mbele kidogo (Z-axis) */
-            transform: rotateY(0deg) translateZ(3px);
+            padding: 12px;
+            border: 2px solid var(--phone-border);
+            /* Z-axis inawekwa mbele kabisa */
+            transform: rotateY(0deg) translateZ(12px);
             z-index: 2;
             display: flex;
             flex-direction: column;
         }
 
-        /* Screen Elements */
         .status-bar {
-            height: 30px;
+            height: 25px;
             background: var(--status-bar-bg);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 0 25px;
-            font-size: 0.8rem;
+            padding: 0 20px;
+            font-size: 0.75rem;
             font-weight: 700;
             color: #1e293b;
-            border-top-left-radius: 36px;
-            border-top-right-radius: 36px;
+            border-top-left-radius: 26px;
+            border-top-right-radius: 26px;
         }
 
         .punch-hole {
             position: absolute;
-            top: 20px;
+            top: 15px;
             left: 50%;
             transform: translateX(-50%);
-            width: 12px;
-            height: 12px;
+            width: 10px;
+            height: 10px;
             background: #000;
             border-radius: 50%;
             z-index: 30;
-            box-shadow: inset 0 0 2px rgba(255,255,255,0.2);
         }
 
         .screen-content {
             flex: 1;
             background: var(--screen-bg);
-            border-bottom-left-radius: 36px;
-            border-bottom-right-radius: 36px;
+            border-bottom-left-radius: 26px;
+            border-bottom-right-radius: 26px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
+            position: relative;
         }
 
         iframe {
@@ -237,22 +281,38 @@
             width: 100%;
             border: none;
             opacity: 0;
-            /* Iframe inatokea tu pale simu inapomaliza kugeuka */
             animation: fadeInScreen 0.8s ease forwards;
-            animation-delay: 4.2s;
+            animation-delay: 4.5s;
         }
 
         @keyframes fadeInScreen { to { opacity: 1; } }
 
         .nav-bar {
-            height: 50px;
+            height: 40px;
             background: var(--android-nav);
             display: flex;
             justify-content: space-around;
             align-items: center;
             color: white;
-            border-bottom-left-radius: 36px;
-            border-bottom-right-radius: 36px;
+            border-bottom-left-radius: 26px;
+            border-bottom-right-radius: 26px;
+        }
+
+        /* Ujumbe wa Scroll (Iframe Feedback) */
+        .scroll-toast {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+            z-index: 100;
         }
 
         /* Replay FAB */
@@ -260,8 +320,8 @@
             position: fixed;
             bottom: 30px;
             right: 30px;
-            width: 60px;
-            height: 60px;
+            width: 55px;
+            height: 55px;
             background: rgba(255, 255, 255, 0.1);
             color: white;
             border-radius: 50%;
@@ -272,18 +332,37 @@
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255,255,255,0.2);
             transition: 0.3s;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
         }
         .replay-fab:hover { background: var(--accent); transform: rotate(-180deg) scale(1.1); }
     </style>
 </head>
 <body>
 
-    <div class="header-title">Smart Janja</div>
-
     <div class="scene">
         <div class="phone-3d" id="phoneBody">
             
+            <!-- LAYER ZA KATI (ZINATENGENEZA UNENE WA 3D) -->
+            <div class="phone-layer layer-1"></div>
+            <div class="phone-layer layer-2"></div>
+            
+            <!-- Layer ya 3 (Katikati kabisa) - Hapa ndipo vitufe vinapokaa -->
+            <div class="phone-layer layer-3">
+                <!-- Vitufe vya Kupandisha na Kushusha -->
+                <div class="side-btn vol-up" onclick="scrollApp('up')" title="Pandisha Juu">
+                    <span class="btn-label"><i class="fas fa-arrow-up"></i> Juu</span>
+                </div>
+                <div class="side-btn vol-down" onclick="scrollApp('down')" title="Shusha Chini">
+                    <span class="btn-label"><i class="fas fa-arrow-down"></i> Chini</span>
+                </div>
+                <!-- Kitufe cha Power -->
+                <div class="side-btn power-btn"></div>
+            </div>
+
+            <div class="phone-layer layer-4"></div>
+            <div class="phone-layer layer-5"></div>
+            <div class="phone-layer layer-6"></div>
+
             <!-- UPANDE WA NYUMA (COVER & CAMERA) -->
             <div class="phone-face phone-back">
                 <div class="camera-island">
@@ -292,8 +371,7 @@
                     <div class="lens"></div>
                     <div class="flash-led"></div>
                 </div>
-                <div class="brand-logo">SMART JANJA</div>
-                <div style="width: 120px; height: 5px; background: #222; border-radius: 3px; margin-bottom: 20px;"></div>
+                <div style="width: 100px; height: 4px; background: #222; border-radius: 2px; margin-top: auto; margin-bottom: 20px;"></div>
             </div>
 
             <!-- UPANDE WA MBELE (SCREEN & IFRAME) -->
@@ -309,11 +387,12 @@
                 </div>
 
                 <div class="screen-content">
+                    <div class="scroll-toast" id="scrollToast">Inapandisha...</div>
                     <iframe src="https://tmg2004star.github.io/smartjanja/" id="demoFrame"></iframe>
                     <div class="nav-bar">
-                        <i class="fas fa-square-full" style="font-size: 0.8rem; opacity: 0.5;"></i>
-                        <i class="fas fa-circle" style="font-size: 1.1rem; opacity: 0.5;"></i>
-                        <i class="fas fa-chevron-left" style="font-size: 1.2rem; opacity: 0.5;"></i>
+                        <i class="fas fa-square-full" style="font-size: 0.7rem; opacity: 0.5;"></i>
+                        <i class="fas fa-circle" style="font-size: 0.9rem; opacity: 0.5;"></i>
+                        <i class="fas fa-chevron-left" style="font-size: 1rem; opacity: 0.5;"></i>
                     </div>
                 </div>
             </div>
@@ -327,7 +406,7 @@
     </button>
 
     <script>
-        // Seti saa
+        // Seti saa ya simu
         function updateTime() {
             const now = new Date();
             document.getElementById('clock').textContent = 
@@ -340,18 +419,37 @@
         // Anzisha upya utangulizi
         function restartIntro() {
             const phone = document.getElementById('phoneBody');
-            const title = document.querySelector('.header-title');
             const frame = document.getElementById('demoFrame');
             
             phone.style.animation = 'none';
-            title.style.animation = 'none';
             frame.style.opacity = '0';
             
             setTimeout(() => {
                 phone.style.animation = '';
-                title.style.animation = '';
-                frame.src = frame.src; // Reload iframe
+                frame.src = frame.src; 
             }, 50);
+        }
+
+        // Kazi ya kusscroll Iframe kupitia vitufe vya pembeni
+        function scrollApp(direction) {
+            const iframe = document.getElementById('demoFrame');
+            const toast = document.getElementById('scrollToast');
+            
+            // Onyesha ujumbe (Feedback) kwenye kioo
+            toast.textContent = direction === 'up' ? "Inapandisha Juu..." : "Inashusha Chini...";
+            toast.style.opacity = '1';
+            setTimeout(() => { toast.style.opacity = '0'; }, 1000);
+
+            // Jaribu kusscroll iframe
+            try {
+                if(direction === 'up') {
+                    iframe.contentWindow.scrollBy({ top: -150, behavior: 'smooth' });
+                } else {
+                    iframe.contentWindow.scrollBy({ top: 150, behavior: 'smooth' });
+                }
+            } catch (e) {
+                console.warn("Usalama wa kivinjari (CORS) unazuia kusscroll tovuti ya nje moja kwa moja, lakini vitufe vinafanya kazi.");
+            }
         }
     </script>
 </body>
